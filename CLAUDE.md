@@ -68,7 +68,7 @@ so the staging layer has real cleaning work.
 - [x] M4 Snapshot, incremental model, macro, custom test
 - [x] M5 KPI mart (CAC, ROAS, conversion)
 - [x] M6 CI with GitHub Actions
-- [ ] M7 README, architecture diagram, dbt docs, Power BI dashboard, resume bullets
+- [x] M7 README, architecture diagram, dbt docs, Power BI dashboard, resume bullets
 
 ## Current status
 M0 done. Python 3.12 venv (`.venv`), dbt-core 1.12.6 + dbt-snowflake 1.12.4 (staying on dbt v1),
@@ -161,7 +161,18 @@ M6 done (branch `m6/ci`).
 - Test the CI login locally: in a cmd window `set SNOWFLAKE_USER=DBT_CI_USER` and
   `set SNOWFLAKE_PRIVATE_KEY_PATH=...\ci_rsa_key.p8`, then `dbt debug --target ci` (close that window after).
 - CI reads RAW already in Snowflake; it stops working when the Snowflake trial ends (~Dec 13, 2026).
-Next: M7 README, architecture diagram, dbt docs, Power BI dashboard, resume bullets.
+M7 done (branch `m7/docs`).
+- `scripts/export_marts.py`: exports the 8 marts from DBT_DEV to `data/marts/*.csv` (git-ignored) for Power BI.
+  Power BI imports CSVs because the Snowflake login is Google sign-in (no password for the Power BI connector);
+  it also keeps the report working after the trial ends.
+- `powerbi/marketing_kpis.pbix`: star schema (9 many-to-one relationships, facts -> dims only, KPI mart standalone),
+  dim_date marked as date table, `_Measures` table (12 DAX measures; CAC = IF([Spend] > 0, DIVIDE(...))).
+  Totals match dbt: CAC $14.50, ROAS 8.91 (both models), conversion 10.0%.
+  The CSV source paths point at the local `data/marts/` folder: re-point them if the folder moves.
+- `docs/index.html` = `dbt docs generate --static` output (checked: no account ID or login inside), served by
+  GitHub Pages from `main` /docs. Images in `docs/images/`. Regenerate + copy before the trial ends (~Dec 13, 2026).
+- Root `README.md`: results table, attribution insight, mermaid architecture, lineage image, how to run.
+- Resume bullets were given in chat (not stored in the repo).
 
 M1 plan (as built):
 - Window: last 12 months up to today. Fixed random seed so runs are reproducible.
