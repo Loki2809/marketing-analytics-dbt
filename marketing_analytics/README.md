@@ -1,15 +1,15 @@
-Welcome to your new dbt project!
+# marketing_analytics (dbt project)
 
-### Using the starter project
+The dbt project for the Marketing Analytics Warehouse. See the [main README](../README.md) for the
+full story, results and setup.
 
-Try running the following commands:
-- dbt run
-- dbt test
+Run dbt commands from this folder:
 
+```bash
+dbt source freshness     # how old is the RAW data?
+dbt build                # build and test everything (models, snapshot, tests)
+dbt build --target ci    # what GitHub Actions runs (schema DBT_CI)
+dbt docs generate --static && dbt docs serve
+```
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+Layers: `models/staging` → `models/intermediate` → `models/marts`, plus `snapshots/`, `macros/` and `tests/`.
